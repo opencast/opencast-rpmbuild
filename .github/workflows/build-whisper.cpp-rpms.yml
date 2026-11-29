@@ -21,7 +21,6 @@ jobs:
     strategy:
       matrix:
         osversion:
-          - 8
           - 9
           - 10
     outputs:
@@ -49,13 +48,6 @@ jobs:
           spectool -g -R ${{ env.package }}.spec
 
       - name: build rpm
-        if: matrix.osversion == 8
-        working-directory: rpmbuild/SPECS
-        run: |
-          scl enable gcc-toolset-11 'rpmbuild -ba ${{ env.package }}.spec'
-
-      - name: build rpm
-        if: matrix.osversion != 8
         working-directory: rpmbuild/SPECS
         run: |
           rpmbuild -ba ${{ env.package }}.spec
@@ -102,7 +94,6 @@ jobs:
     strategy:
       matrix:
         os-version:
-          - 8
           - 9
           - 10
     with:

@@ -25,7 +25,6 @@ jobs:
     strategy:
       matrix:
         osversion:
-          - 8
           - 9
           - 10
     outputs:
@@ -201,7 +200,6 @@ jobs:
     strategy:
       matrix:
         os-version:
-          - 8
           - 9
           - 10
     with:
