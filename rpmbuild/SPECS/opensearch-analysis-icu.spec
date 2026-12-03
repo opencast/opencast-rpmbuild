@@ -6,7 +6,7 @@
 
 Name:          opensearch-plugin-%{plugin_name}
 Summary:       OpenSearch ICU analysis plugin
-Version:       3.10.0
+Version:       3.10.1
 Release:       1%{?dist}
 License:       Apache-2.0
 
@@ -51,6 +51,9 @@ rm -rf %{buildroot}
 
 
 %changelog
+* Thu Dec 03 2026 Lars Kiesow <lkiesow@uos.de> - 3.10.1-1
+- Update to 3.10.1
+
 * Wed Nov 18 2026 Lars Kiesow <lkiesow@uos.de> - 3.10.0-1
 - Update to 3.10.0
 

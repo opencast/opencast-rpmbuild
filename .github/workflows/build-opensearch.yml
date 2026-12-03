@@ -37,7 +37,7 @@ jobs:
 
       - name: download rpm
         run: |
-          curl -OL https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.0/opensearch-3.10.0-linux-x64.rpm
+          curl -OL https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.1/opensearch-3.10.1-linux-x64.rpm
 
       - name: prepare gpg
         env:
