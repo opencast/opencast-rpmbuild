@@ -2,12 +2,13 @@
 %global debug_package %{nil}
 %global __os_install_post %{nil}
 
-%global build_str   n8.0.1-48-g0592be14ff
-%global build_ver   8.0
+%global build_str   n9.1-7-gb19b76de55
+# build version is usually just major.minor without patch level
+%global build_ver   9.1
 
 Name:           ffmpeg
 Summary:        Hyper fast MPEG1/MPEG4/H263/RV and AC3/MPEG audio encoder
-Version:        8.0.1
+Version:        9.1
 Release:        1%{?dist}
 License:        GPLv3+
 Group:          System Environment/Libraries
@@ -66,6 +67,9 @@ rm -rf %{buildroot}
 %{_datadir}/%{name}
 
 %changelog
+* Mon Dec  7 2026 Lars Kiesow <lkiesow@uos.de> - 9.1-1
+- Update to FFmpeg 9.1
+
 * Tue Jan 27 2026 Martin Wygas <wygas@elan-ev.de> - 8.0.1-1
 - Update to FFmpeg n8.0.1-48-g0592be14ff (Static Build 8.0)
 - Added ffplay binary and man pages
