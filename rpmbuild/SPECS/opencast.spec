@@ -145,6 +145,14 @@ install -p -D -m 0644 \
 # Systemd unit file (path to binary)
 sed -i 's#/opt/#/usr/share/#' %{buildroot}%{_unitdir}/opencast.service
 
+# Systemd unit file (CA certificates for FFmpeg on EL8)
+# FFmpeg 9 verifies TLS certificates by default. The static build looks for
+# the CA bundle in /etc/ssl/cert.pem which does not exist on EL8.
+%if 0%{?rhel} == 8
+sed -i '/^\[Service\]/a Environment=SSL_CERT_FILE=/etc/pki/tls/certs/ca-bundle.crt' \
+   %{buildroot}%{_unitdir}/opencast.service
+%endif
+
 # Binary file configuration
 echo "export KARAF_DATA=%{_sharedstatedir}/opencast" >> \
    %{buildroot}%{_sysconfdir}/opencast/setenv
