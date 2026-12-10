@@ -2,19 +2,14 @@
 %global debug_package %{nil}
 %global __os_install_post %{nil}
 
-# The static build links glibc's resolver statically, which makes the binaries
-# import glibc-internal symbols. RPM turns that into a requirement on
-# libc.so.6(GLIBC_PRIVATE) which glibc on EL8 and EL9 does not provide.
-%global __requires_exclude ^libc[.]so[.]6[(]GLIBC_PRIVATE[)]
-
-%global build_str   n9.1-7-gb19b76de55
+%global build_str   n9.1-34-g0cad0744d7
 # build version is usually just major.minor without patch level
 %global build_ver   9.1
 
 Name:           ffmpeg
 Summary:        Hyper fast MPEG1/MPEG4/H263/RV and AC3/MPEG audio encoder
 Version:        9.1
-Release:        2%{?dist}
+Release:        3%{?dist}
 License:        GPLv3+
 Group:          System Environment/Libraries
 
@@ -72,6 +67,10 @@ rm -rf %{buildroot}
 %{_datadir}/%{name}
 
 %changelog
+* Thu Dec 10 2026 Lars Kiesow <lkiesow@uos.de> - 9.1-3
+- Update to FFmpeg n9.1-34-g0cad0744d7
+- The static build no longer requires libc.so.6(GLIBC_PRIVATE)
+
 * Wed Dec  9 2026 Lars Kiesow <lkiesow@uos.de> - 9.1-2
 - Do not require libc.so.6(GLIBC_PRIVATE)
 
