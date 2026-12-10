@@ -12,7 +12,6 @@ jobs:
     strategy:
       matrix:
         oc-version:
-          - 19
           - 20
           - 21
     runs-on: ubuntu-latest
